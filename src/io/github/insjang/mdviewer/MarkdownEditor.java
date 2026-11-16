@@ -790,7 +790,7 @@ public class MarkdownEditor extends MultiPageEditorPart implements ITextEditor {
 	}
 
 	/**
-	 * What a script on the page returns, to use. A key pressed in the Preview runs its command (Ctrl+C, Alt+F2, Ctrl+Page Down) inside
+	 * What a script on the page returns, to use. A key pressed in the Preview runs its command (Ctrl+C, Alt+F2) inside
 	 * a WebView2 callback on Windows, where SWT's Edge only runs the script and gives null: then the script is asked again once the
 	 * callback is over. The scripts here never return null themselves.
 	 */
