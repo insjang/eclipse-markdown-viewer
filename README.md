@@ -83,6 +83,12 @@ The Source tab is Eclipse's Generic Editor, so TM4E syntax highlighting and the 
    The plugin is not code-signed, so Eclipse asks whether to trust unsigned content: choose Trust Selected.
 3. Restart Eclipse. `.md` files now open in the Markdown Viewer.
 
+**Eclipse 2026-09 or older:** Eclipse's default update sites include the latest release, so installing or updating any plugin can bring in newer parts of Eclipse itself, and Eclipse may not start again ([eclipse-equinox/p2#1119](https://github.com/eclipse-equinox/p2/issues/1119)). To avoid it, do one of these first:
+
+- Install New Software: uncheck "Contact all update sites during install to find required software"
+- Marketplace or Check for Updates: in Preferences > Install/Update > Available Software Sites, uncheck the sites whose address contains `latest`
+- Or use Eclipse 2026-12
+
 **Or a single JAR, no p2:**
 
 1. Download `io.github.insjang.mdviewer_<version>.jar` from [Releases](https://github.com/insjang/eclipse-markdown-viewer/releases).

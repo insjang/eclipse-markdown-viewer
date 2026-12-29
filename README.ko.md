@@ -91,6 +91,10 @@ ECLIPSE=/path/to/eclipse ./build.sh site       # build/site 에 p2 업데이트 
     - 코드 서명이 없어 서명 안 된 콘텐츠 신뢰 여부를 물음: Trust Selected
     - 이후 Help → Check for Updates로 업데이트
   - JAR 하나: [Releases](https://github.com/insjang/eclipse-markdown-viewer/releases)에서 받아 Eclipse 종료 상태에서 `dropins/`에 복사
+- Eclipse 2026-09 이하: 기본 업데이트 사이트에 최신 릴리스가 들어 있어, 어떤 플러그인이든 설치·업데이트할 때 Eclipse 자체의 부품 일부가 새 버전으로 섞이고 Eclipse가 다시 시작되지 않을 수 있음 ([eclipse-equinox/p2#1119](https://github.com/eclipse-equinox/p2/issues/1119)). 미리 아래 중 하나를 적용
+  - Install New Software: "Contact all update sites during install to find required software" 체크 해제
+  - Marketplace 또는 Check for Updates: Preferences → Install/Update → Available Software Sites에서 주소에 `latest`가 들어간 사이트 체크 해제
+  - 또는 Eclipse 2026-12 사용
 - 제거: Help → About Eclipse IDE → Installation Details → Installed Software → Markdown Viewer → Uninstall, 또는 `dropins/io.github.insjang.mdviewer_*.jar` 삭제 후 재시작
 
 ## 사용법
