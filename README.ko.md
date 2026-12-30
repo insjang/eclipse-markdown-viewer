@@ -31,7 +31,7 @@ Obsidian 볼트와 AI가 쓰는 "LLM 위키"도 읽음: 프로젝트에서 이�
 |---|---|
 | 하단 탭 | Source / Preview 탭을 같은 편집 영역에서 전환, 화면 분할 없이 각각 전체 폭 사용 (기본: Preview로 열림) |
 | 아웃라인 | Outline 뷰(Window → Show View → Outline)에 제목 트리 표시, 클릭하면 Source 커서와 Preview가 그 제목으로 이동. 코드 블록·머리말 안의 `#` 줄은 제외 |
-| 위치 동기화 | 탭을 바꿔도 스크롤바 위치 유지: 한쪽 끝이면 다른 쪽도 끝 (스크롤 비율 기준), 양방향. Preview에서 더블클릭하면 그 문단·표 행·목록 항목·다이어그램의 줄로 Source 탭 이동 |
+| 위치 동기화 | 탭을 바꿔도 스크롤바 위치 유지: 한쪽 끝이면 다른 쪽도 끝 (스크롤 비율 기준), 양방향. Preview에서 더블클릭하면 그 문단·표 행·목록 항목·다이어그램의 줄로 Source 탭 이동, 오른쪽 클릭 메뉴의 `Source로 이동`도 같음 |
 | 나란히 보기 | `나란히 보기` 버튼(탭 줄, 메인 툴바): Eclipse 편집기 분할로 왼쪽 Source, 오른쪽 Preview. 두 쪽이 줄 단위로 서로 따라가고, Preview 더블클릭은 Source 커서를 그 줄로 옮김. 다시 누르면 하나로 합침. Eclipse 분할 키(Ctrl+_, Ctrl+{)도 Preview 탭에서 동작. 버튼은 `Show Source and Preview side by side` 명령이라 기본 키는 없고 Preferences → General → Keys에서 지정 |
 | 렌더링 | GFM 표, 체크박스, 코드 하이라이트, Mermaid, PlantUML, 제목 앵커(목차 링크) |
 | 머리말 (front matter) | 파일 맨 앞 YAML 블록(`---` ~ `---`, SKILL.md·정적 사이트 원고 등)을 가로줄·굵은 글씨 대신 접힌 키·값 표로 표시 |

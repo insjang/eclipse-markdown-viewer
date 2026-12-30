@@ -701,6 +701,21 @@ if (typeof window !== 'undefined') window.addEventListener('dblclick', e => {
 	if (b) window.mdSource(+b.dataset.line);
 });
 
+// context menu, Go to Source: the source line of the block it was opened on; between blocks, of the one above
+let MENU_LINE = null;
+function menuLine() { return MENU_LINE ?? topLine(); }
+function lineAtPoint(target, y) {
+	const b = target.closest('#c [data-line]');
+	if (b) return +b.dataset.line;
+	let line = null;
+	for (const e of document.querySelectorAll('#c [data-line]')) {
+		if (e.closest('details:not([open]) > :not(summary)')) continue; // folded away
+		if (e.getBoundingClientRect().top <= y) line = +e.dataset.line;
+	}
+	return line;
+}
+if (typeof window !== 'undefined') window.addEventListener('contextmenu', e => { MENU_LINE = lineAtPoint(e.target, e.clientY); });
+
 // the user scrolling takes over from a pending jump
 if (typeof window !== 'undefined') {
 	window.addEventListener('wheel', () => { PENDING = -1; MARK_AT = null; }, { passive: true });

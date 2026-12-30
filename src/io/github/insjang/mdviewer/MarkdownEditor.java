@@ -361,19 +361,7 @@ public class MarkdownEditor extends MultiPageEditorPart implements ITextEditor {
 			@Override
 			public Object function(Object[] args) {
 				// a double-click in the page; switched off, it only selects the word
-				if (args.length == 1 && args[0] instanceof Number n && Activator.prefs().getBoolean(PrefInit.DOUBLE_CLICK)) browser.getDisplay().asyncExec(() -> {
-					if (browser.isDisposed()) return;
-					MarkdownEditor beside = sourceBeside();
-					if (beside != null) { // the Source of this document shows in another half: go there, the Preview stays
-						beside.showLine(n.intValue(), true);
-						return;
-					}
-					setActivePage(SOURCE);
-					// after pageChange's own scroll to the preview's position, which is queued the same way
-					browser.getDisplay().asyncExec(() -> {
-						if (!browser.isDisposed()) reveal(n.intValue());
-					});
-				});
+				if (args.length == 1 && args[0] instanceof Number n && Activator.prefs().getBoolean(PrefInit.DOUBLE_CLICK)) goToSource(n.intValue());
 				return null;
 			}
 		};
@@ -417,7 +405,24 @@ public class MarkdownEditor extends MultiPageEditorPart implements ITextEditor {
 		return c;
 	}
 
-	/** Replaces the browser's own menu (Back, Refresh, Inspect...): copy, select all and the workbench Show In. */
+	/** From the Preview to the line (from 0) in the Source. */
+	private void goToSource(int line) {
+		browser.getDisplay().asyncExec(() -> {
+			if (browser.isDisposed()) return;
+			MarkdownEditor beside = sourceBeside();
+			if (beside != null) { // the Source of this document shows in another half: go there, the Preview stays
+				beside.showLine(line, true);
+				return;
+			}
+			setActivePage(SOURCE);
+			// after pageChange's own scroll to the preview's position, which is queued the same way
+			browser.getDisplay().asyncExec(() -> {
+				if (!browser.isDisposed()) reveal(line);
+			});
+		});
+	}
+
+	/** Replaces the browser's own menu (Back, Refresh, Inspect...): copy, select all, the Source of the block clicked and the workbench Show In. */
 	private MenuManager previewMenu() {
 		MenuManager menu = new MenuManager();
 		menu.add(new Action(Messages.menu_copy) {
@@ -445,6 +450,14 @@ public class MarkdownEditor extends MultiPageEditorPart implements ITextEditor {
 			}
 		});
 		menu.add(new Separator());
+		menu.add(new Action(Messages.menu_goToSource) {
+			@Override
+			public void run() {
+				if (loaded) fromPage("return menuLine();", v -> { //$NON-NLS-1$
+					if (v instanceof Number n) goToSource(n.intValue());
+				});
+			}
+		});
 		MenuManager showIn = new MenuManager(Messages.menu_showIn);
 		showIn.add(ContributionItemFactory.VIEWS_SHOW_IN.create(getSite().getWorkbenchWindow()));
 		menu.add(showIn);
