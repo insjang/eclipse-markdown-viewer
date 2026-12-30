@@ -131,6 +131,7 @@ Preferences > General > Editors > Markdown Viewer
 | Show broken relative links and #anchors in the Problems view | On |
 | Show backlinks at the end of the Preview | On |
 | Bookmark keys in text editors | Off (on: Alt+F2, F2 / Shift+F2, Alt+0-9, Alt+Shift+0-9 as above; bookmarks need a file in the workspace) |
+| Double-click in the Preview goes to that line in the Source | On (off: a double-click only selects the word, and dragging on selects by words) |
 | Double-click a tab to close the editor | Off (on: applies to every editor tab, instead of maximizing; Ctrl+M still maximizes) |
 | Dark and light colors (13 each) | GitHub colors, `Restore Defaults` brings them back |
 | Mermaid spacing: nodes, ranks, box padding | 25, 30, 6 px (Mermaid's own defaults are 50, 50, 15) |

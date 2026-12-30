@@ -49,6 +49,7 @@ public class MarkdownPreferencePage extends FieldEditorPreferencePage implements
 		addField(new BooleanFieldEditor(PrefInit.BREAKS, Messages.prefs_breaks, getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PrefInit.OPEN_PREVIEW, Messages.prefs_openPreview, getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PrefInit.LINK_CHECK, Messages.prefs_linkCheck, getFieldEditorParent()));
+		addField(new BooleanFieldEditor(PrefInit.DOUBLE_CLICK, Messages.prefs_doubleClick, getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PrefInit.TAB_CLOSE, Messages.prefs_tabClose, getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PrefInit.BOOKMARKS, Messages.prefs_bookmarks, getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PrefInit.PLANTUML, Messages.prefs_plantuml, getFieldEditorParent()));

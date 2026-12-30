@@ -126,6 +126,7 @@ Preferences → General → Editors → Markdown Viewer
 | 깨진 상대 링크·#앵커를 Problems 뷰에 표시 | 켜짐 |
 | Preview 끝에 백링크 표시 | 켜짐 |
 | 북마크 키 사용 | 꺼짐 (켜면 위 북마크 키 사용, 북마크는 워크스페이스 안의 파일에만) |
+| Preview 더블클릭으로 Source의 그 줄로 이동 | 켜짐 (끄면 더블클릭은 단어 선택만 하고, 이어서 끌면 단어 단위로 선택) |
 | 탭 더블클릭으로 에디터 닫기 | 꺼짐 (켜면 최대화 대신 닫기, 모든 에디터 탭에 적용, Ctrl+M은 계속 최대화) |
 | 다크·라이트 색 13종 | GitHub 색 (`Restore Defaults`로 복원) |
 | Mermaid 간격 (노드·단계·상자 안 여백) | 25 · 30 · 6 px |

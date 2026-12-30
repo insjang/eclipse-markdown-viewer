@@ -360,7 +360,8 @@ public class MarkdownEditor extends MultiPageEditorPart implements ITextEditor {
 		new BrowserFunction(browser, "mdSource") { //$NON-NLS-1$
 			@Override
 			public Object function(Object[] args) {
-				if (args.length == 1 && args[0] instanceof Number n) browser.getDisplay().asyncExec(() -> {
+				// a double-click in the page; switched off, it only selects the word
+				if (args.length == 1 && args[0] instanceof Number n && Activator.prefs().getBoolean(PrefInit.DOUBLE_CLICK)) browser.getDisplay().asyncExec(() -> {
 					if (browser.isDisposed()) return;
 					MarkdownEditor beside = sourceBeside();
 					if (beside != null) { // the Source of this document shows in another half: go there, the Preview stays
