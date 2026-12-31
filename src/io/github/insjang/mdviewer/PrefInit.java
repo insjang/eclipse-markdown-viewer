@@ -9,7 +9,7 @@ import org.eclipse.swt.graphics.FontData;
 
 public class PrefInit extends AbstractPreferenceInitializer {
 	static final String BODY_FONT = "bodyFont", CODE_FONT = "codeFont", LINE_HEIGHT = "lineHeight", LETTER_SPACING = "letterSpacing", THEME = "theme",
-			OPEN_PREVIEW = "openPreview", LINK_CHECK = "linkCheck", BREAKS = "breaks", TAB_CLOSE = "tabClose", BOOKMARKS = "bookmarks", PLANTUML = "plantuml", BACKLINKS = "backlinks",
+			OPEN_PREVIEW = "openPreview", LINK_CHECK = "linkCheck", BREAKS = "breaks", DOUBLE_CLICK = "doubleClickSource", TAB_CLOSE = "tabClose", BOOKMARKS = "bookmarks", PLANTUML = "plantuml", BACKLINKS = "backlinks",
 			DIAGRAM_NODE_SPACING = "diagramNodeSpacing", DIAGRAM_RANK_SPACING = "diagramRankSpacing", DIAGRAM_PADDING = "diagramPadding";
 
 	@Override
@@ -23,6 +23,7 @@ public class PrefInit extends AbstractPreferenceInitializer {
 		s.setDefault(THEME, ThemeMode.AUTO); // as the Eclipse theme
 		s.setDefault(OPEN_PREVIEW, true);
 		s.setDefault(BREAKS, true);
+		s.setDefault(DOUBLE_CLICK, true);
 		s.setDefault(TAB_CLOSE, false);
 		s.setDefault(BOOKMARKS, false);
 		s.setDefault(LINK_CHECK, true);

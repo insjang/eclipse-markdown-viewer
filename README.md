@@ -32,7 +32,7 @@ The screenshots show [docs/sample.md](docs/sample.md) with the default settings,
 | Tabs | Source and Preview tabs in one editor area, each using its full width with no split screen, opening on Preview by default |
 | Toolbar | Buttons at the right end of the Source / Preview tab row, with Eclipse's icons and tooltips: Side by side, Show in Explorer, Export ▾ (Export PDF, Export HTML, Copy HTML), Smaller / Larger text and Settings. The Export menu opens upwards in the theme's colors. On a narrow editor the buttons move below the tabs |
 | Outline | The Outline view (Window > Show View > Outline) lists the headings as a tree; a click moves the Source caret and the Preview to the heading. Headings in code blocks and front matter are left out |
-| Scroll sync | Switching tabs keeps the scrollbar position: at the bottom of one means at the bottom of the other. A double-click in the Preview opens the Source tab at the line of that paragraph, table row, list item or diagram |
+| Scroll sync | Switching tabs keeps the scrollbar position: at the bottom of one means at the bottom of the other. A double-click in the Preview opens the Source tab at the line of that paragraph, table row, list item or diagram, and so does `Go to Source` in its context menu |
 | Side by side | The `Side by side` button (tab row and main toolbar) puts the Source on the left and the Preview on the right with Eclipse's split editor; the two follow each other by line, a double-click in the Preview moves the Source caret there, and a second press joins them again. Ctrl+_ / Ctrl+{ (Eclipse's split keys) work on the Preview tab too. The button is the command `Show Source and Preview side by side`, which has no default key: bind one under Preferences > General > Keys |
 | Rendering | GFM tables, task lists, syntax highlighting, heading anchors (table of contents links) |
 | Front matter | A YAML block at the top of the file (`---` to `---`), as in SKILL.md files or static site pages, shows as a collapsed key/value table instead of a rule and bold text |
@@ -131,6 +131,7 @@ Preferences > General > Editors > Markdown Viewer
 | Show broken relative links and #anchors in the Problems view | On |
 | Show backlinks at the end of the Preview | On |
 | Bookmark keys in text editors | Off (on: Alt+F2, F2 / Shift+F2, Alt+0-9, Alt+Shift+0-9 as above; bookmarks need a file in the workspace) |
+| Double-click in the Preview goes to that line in the Source | On (off: a double-click only selects the word, and dragging on selects by words) |
 | Double-click a tab to close the editor | Off (on: applies to every editor tab, instead of maximizing; Ctrl+M still maximizes) |
 | Dark and light colors (13 each) | GitHub colors, `Restore Defaults` brings them back |
 | Mermaid spacing: nodes, ranks, box padding | 25, 30, 6 px (Mermaid's own defaults are 50, 50, 15) |
@@ -213,6 +214,7 @@ test/
   math.js, math.md             math rendering and sanitizing (node + jsdom)
   JsEscape.java, PlantUmlCheck.java, HeadingsCheck.java, LinkCheckCheck.java, HtmlExportCheck.java
   chrome.sh, find-many.js      the real preview page in headless Chrome (find with 130,000 matches)
+  menu-line.js, menu-line.md   the source line Go to Source uses (chrome.sh)
 ```
 
 ## See also
